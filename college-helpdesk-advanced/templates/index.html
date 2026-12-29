@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Student Helpdesk | College Helpdesk{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">STUDENT SUPPORT PORTAL</p>
+  <h1>Your college questions,<br><span>answered simply.</span></h1>
+  <p class="subheading">Ask about admissions, courses, fees, examinations, scholarships and more.</p>
+</section>
+<section class="chat-layout">
+  <div class="chat-panel">
+    <div class="panel-heading"><div class="avatar">CH</div><div><strong>Helpdesk Assistant</strong><small><i class="online"></i> Online · FAQ assistant</small></div><button id="clear-chat" class="quiet-button" type="button">Clear</button></div>
+    <div id="messages" class="messages" aria-live="polite">
+      <div class="message bot"><div class="bubble">Hello! 👋 Welcome to the College Helpdesk. How can I assist you today?</div><span class="stamp">Assistant</span></div>
+    </div>
+    <div class="quick-questions">
+      <button type="button" data-question="How can I apply for admission?">Admissions</button>
+      <button type="button" data-question="Which courses are offered?">Courses</button>
+      <button type="button" data-question="How can I pay my college fees?">Fees</button>
+      <button type="button" data-question="Where can I find the exam timetable?">Exams</button>
+    </div>
+    <form id="chat-form" class="composer">
+      <label class="sr-only" for="message-input">Your question</label>
+      <input id="message-input" maxlength="500" placeholder="Type your question..." autocomplete="off" required>
+      <button type="submit">Send ↑</button>
+    </form>
+    <p class="privacy-note">Please do not share passwords, payment details or sensitive personal information.</p>
+  </div>
+  <aside class="side-panel">
+    <div class="side-card"><div class="side-icon">✦</div><h2>What can I help with?</h2><p>Choose a topic to get started.</p><ul><li>Admission process</li><li>Courses and departments</li><li>Fees and payments</li><li>Exam timetable</li><li>Scholarships</li><li>Library information</li></ul></div>
+    <div class="side-card support-card"><h2>Didn't find your answer?</h2><p>Send your question to the support team.</p><button id="open-support" class="outline-button" type="button">Contact support</button></div>
+  </aside>
+</section>
+<div id="support-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="support-title">
+  <div class="modal-card"><button id="close-support" class="modal-close" type="button" aria-label="Close">×</button><p class="eyebrow">WE'RE HERE TO HELP</p><h2 id="support-title">Contact support</h2>
+    <form id="support-form" class="support-form">
+      <label>Your name<input name="name" maxlength="80" required></label>
+      <label>Email address<input name="email" type="email" maxlength="120" required></label>
+      <label>Your question<textarea name="question" maxlength="1000" rows="4" required></textarea></label>
+      <button type="submit">Submit question</button><p id="support-status" class="form-status" role="status"></p>
+    </form>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

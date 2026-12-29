@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | College Helpdesk{% endblock %}
+{% block content %}
+<div class="admin-head"><div><p class="eyebrow">CONTROL CENTRE</p><h1>Admin dashboard</h1><p class="muted">Signed in as {{ session.admin_username }}</p></div><form method="post" action="{{ url_for('admin_logout') }}"><button class="outline-button" type="submit">Log out</button></form></div>
+<div class="stats"><div class="stat-card"><span>Total FAQs</span><strong>{{ faqs|length }}</strong></div><div class="stat-card"><span>Chat messages</span><strong>{{ chat_count }}</strong></div><div class="stat-card"><span>Support requests shown</span><strong>{{ requests_list|length }}</strong></div></div>
+<section class="admin-grid">
+  <div class="admin-card"><h2>Add a new FAQ</h2><form method="post" action="{{ url_for('add_faq') }}" class="support-form"><label>Category<input name="category" placeholder="Admissions" required></label><label>Question<input name="question" required></label><label>Answer<textarea name="answer" rows="4" required></textarea></label><label>Keywords (comma separated)<input name="keywords" placeholder="admission, apply, application" required></label><button type="submit">Add FAQ</button></form></div>
+  <div class="admin-card"><h2>Manage FAQs</h2>{% for faq in faqs %}<div class="faq-row"><div><strong>{{ faq.category }} · {{ faq.question }}</strong><p>{{ faq.answer }}</p><small>{{ 'Active' if faq.active else 'Inactive' }}</small></div><div class="row-actions"><form method="post" action="{{ url_for('toggle_faq', faq_id=faq.id) }}"><button class="mini-button" type="submit">{{ 'Disable' if faq.active else 'Enable' }}</button></form><form method="post" action="{{ url_for('delete_faq', faq_id=faq.id) }}" onsubmit="return confirm('Delete this FAQ?')"><button class="mini-button danger" type="submit">Delete</button></form></div></div>{% else %}<p class="muted">No FAQs yet.</p>{% endfor %}</div>
+</section>
+<section class="admin-card requests"><h2>Recent support requests</h2>{% for item in requests_list %}<div class="faq-row"><div><strong>{{ item.student_name }} · {{ item.email }}</strong><p>{{ item.question }}</p><small>{{ item.created_at }} · {{ item.status }}</small></div></div>{% else %}<p class="muted">No support requests yet.</p>{% endfor %}</section>
+{% endblock %}

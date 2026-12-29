@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | College Helpdesk{% endblock %}
+{% block content %}
+<section class="auth-card"><p class="eyebrow">RESTRICTED AREA</p><h1>Admin login</h1><p class="muted">Sign in to manage frequently asked questions.</p>
+<form method="post" class="support-form"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button type="submit">Sign in</button></form>
+<p class="tiny muted">For the local demo, see README.md for default credentials. Change them before deployment.</p></section>
+{% endblock %}
